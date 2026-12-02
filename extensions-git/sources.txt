@@ -3,7 +3,7 @@ MsUpload https://github.com/wikimedia/mediawiki-extensions-MsUpload.git REL1_46 
 Lockdown https://github.com/wikimedia/mediawiki-extensions-Lockdown.git REL1_46 extension
 ConfirmAccount https://github.com/wikimedia/mediawiki-extensions-ConfirmAccount.git REL1_46 extension
 MWAssistant https://github.com/labki-org/MWAssistant.git main extension
-SemanticSchemas https://github.com/labki-org/SemanticSchemas.git feature/dispatcher-bakes-display-schema extension
+SemanticSchemas https://github.com/labki-org/SemanticSchemas.git v0.3.0 extension
 LabkiPageFormsInputs https://github.com/labki-org/LabkiPageFormsInputs.git main extension
 DiscussionForum https://github.com/labki-org/DiscussionForum.git main extension
 VectorSearch https://github.com/labki-org/VectorSearch.git v0.1.2 extension
