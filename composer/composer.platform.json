@@ -1,6 +1,6 @@
 {
     "require": {
-        "mediawiki/semantic-media-wiki": "~7.3",
+        "mediawiki/semantic-media-wiki": "~7.4.1",
         "mediawiki/semantic-result-formats": "~6.0",
         "mediawiki/page-forms": "^6.0.11",
         "mediawiki/maps": "~15.0",
