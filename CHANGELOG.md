@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added — VectorSearch bundled (opt-in)
+
+The image now ships [VectorSearch](https://github.com/labki-org/VectorSearch) v0.1.2 in `extensions/VectorSearch`. It is not loaded by default, so existing wikis are unchanged. Sites on MariaDB 11.8.10 or later can load and enable it from `LocalSettings.user.php`; see `docs/vectorsearch.md`.
+
 ### Changed (breaking) — forum extracted into its own extension
 
 The bundled forum block previously inline in `mediawiki/extensions.platform.php` has been extracted into a standalone MediaWiki extension at https://github.com/labki-org/DiscussionForum and registered via `extensions-git/sources.txt`. The platform now loads the feature with a single `wfLoadExtension('DiscussionForum')`. The extension repo also picks up the work that was open as PR #74 (watchlist subscription fanout) and ships a new workaround for an upstream DiscussionTools bug that suppresses auto-subscribe whenever `$wgLocaltimezone != 'UTC'`.

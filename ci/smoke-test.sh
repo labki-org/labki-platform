@@ -102,6 +102,12 @@ if [ "$EXTENSIONS_MODE" = "enabled" ]; then
     verify_module ext.discussionforum        scripts
 fi
 
+# VectorSearch ships in the image but loads only from site settings.
+echo "[smoke-test] Verifying the bundled VectorSearch extension..."
+docker compose -f "$COMPOSE_FILE" exec -T wiki \
+    php -r 'exit(json_decode(file_get_contents("/var/www/html/extensions/VectorSearch/extension.json"), true)["version"] === "0.1.2" ? 0 : 1);' \
+    || fail "VectorSearch 0.1.2 is missing from the image."
+
 # --- Probe runtime config from inside the container ---
 # We avoid the HTTP API for this because the wiki is private
 # ($wgGroupPermissions['*']['read'] = false), so anonymous siteinfo
