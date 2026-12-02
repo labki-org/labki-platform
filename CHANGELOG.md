@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added — VectorSearch bundled (opt-in)
 
-The image now ships [VectorSearch](https://github.com/labki-org/VectorSearch) v0.1.1 in `extensions/VectorSearch`. It is not loaded by default, so existing wikis are unchanged. Sites on MariaDB 11.8.10 or later can load and enable it from `LocalSettings.user.php`; see `docs/vectorsearch.md`.
+The image now ships [VectorSearch](https://github.com/labki-org/VectorSearch) v0.1.2 in `extensions/VectorSearch`. It is not loaded by default, so existing wikis are unchanged. Sites on MariaDB 11.8.10 or later can load and enable it from `LocalSettings.user.php`; see `docs/vectorsearch.md`.
 
 ### Changed (breaking) — forum extracted into its own extension
 
