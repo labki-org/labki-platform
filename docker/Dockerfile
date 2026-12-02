@@ -1,9 +1,9 @@
 ARG MEDIAWIKI_VERSION=1.46
-ARG MEDIAWIKI_PATCH_VERSION=1.46.2
+ARG MEDIAWIKI_PATCH_VERSION=1.46.4
 # PHP base is pinned to a patch release so security fixes are an explicit,
 # reviewable bump. 8.3.36 fixes CVE-2026-109618 / CVE-2026-109619 (PHP2Shell,
 # unauthenticated RCE, highest risk under mod_php).
-ARG PHP_IMAGE=php:8.3.36-apache
+ARG PHP_IMAGE=php:8.3.37-apache
 
 # ==============================================================================
 # MediaWiki base
