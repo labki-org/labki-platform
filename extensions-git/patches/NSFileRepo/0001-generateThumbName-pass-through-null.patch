@@ -1,0 +1,16 @@
+diff --git a/src/File/NamespaceLocalFile.php b/src/File/NamespaceLocalFile.php
+index 70ae905..7cf1b30 100644
+--- a/src/File/NamespaceLocalFile.php
++++ b/src/File/NamespaceLocalFile.php
+@@ -79,7 +79,10 @@ class NamespaceLocalFile extends LocalFile {
+ 	 * @inheritDoc
+ 	 */
+ 	public function generateThumbName( $name, $params ) {
+-		return $this->getFileNameStripped( parent::generateThumbName( $name, $params ) );
++		$thumbName = parent::generateThumbName( $name, $params );
++		// Core returns null when the media handler has no thumbnail name
++		// (e.g. EmbedVideo's VideoHandler); there is nothing to strip.
++		return $thumbName === null ? null : $this->getFileNameStripped( $thumbName );
+ 	}
+ 
+ 	/**

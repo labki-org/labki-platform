@@ -165,7 +165,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 # Clone git-based extensions (before Composer so merge-plugin can discover their composer.json)
 COPY extensions-git/sources.txt /tmp/sources.txt
 COPY extensions-git/clone-extensions.sh /usr/local/bin/clone-extensions.sh
-RUN chmod +x /usr/local/bin/clone-extensions.sh && /usr/local/bin/clone-extensions.sh /tmp/sources.txt
+COPY extensions-git/patches/ /tmp/extension-patches/
+RUN chmod +x /usr/local/bin/clone-extensions.sh && /usr/local/bin/clone-extensions.sh /tmp/sources.txt /tmp/extension-patches
 
 # NSFileRepo's nsfr_img_auth.php must live at the document root so MediaWiki's
 # img_auth rewrite can reach it. Copy (don't symlink) — PHP's __DIR__ resolves

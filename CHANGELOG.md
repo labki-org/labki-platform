@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed — pages embedding videos no longer fail with NSFileRepo
+
+On wikis that embed videos with EmbedVideo, NSFileRepo threw a `TypeError` while naming the thumbnail (EmbedVideo has none, so MediaWiki passes back `null`), and the page returned HTTP 500. The image now applies a one-line fix to NSFileRepo's `NamespaceLocalFile::generateThumbName()` that passes `null` through. Fixes for bundled extensions live in `extensions-git/patches/<Extension>/*.patch` and are applied when the extension is cloned; a patch that stops applying fails the build.
+
 ### Changed — SemanticSchemas pinned to v0.3.0
 
 `extensions-git/sources.txt` now pins [SemanticSchemas v0.3.0](https://github.com/labki-org/SemanticSchemas/releases/tag/v0.3.0) instead of the moving `feature/dispatcher-bakes-display-schema` branch, so each image build gets the same code. 0.3.0 generates an editable `Template:<Category>/display` per category and removes display features that were unused (render templates, field-level subobject display templates, the runtime `Category/*` display templates).
