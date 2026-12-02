@@ -14,4 +14,4 @@ $wgVectorSearchEmbeddingEndpoint = getenv( 'VECTORSEARCH_EMBEDDING_ENDPOINT' );
 $wgVectorSearchEmbeddingApiKey = getenv( 'VECTORSEARCH_EMBEDDING_API_KEY' );
 ```
 
-Run the MediaWiki updater after enabling it. Indexing runs in the standard `wiki-jobrunner` service. See the extension README for backfill and repair, rights, rate limits, structured-value indexing, and the search API.
+Run the MediaWiki updater after enabling it. Indexing and the extension's automatic index repair both run in the standard `wiki-jobrunner` service. See the extension README for backfill and repair, rights, rate limits, structured-value indexing, and the search API.
