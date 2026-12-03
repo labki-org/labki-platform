@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — VectorSearch 0.2.0
+
+The bundled [VectorSearch](https://github.com/labki-org/VectorSearch/releases/tag/v0.2.0) moves from 0.1.2 to 0.2.0, which adds `Special:VectorSearch/Map`, a semantic map of the whole wiki. Upgrading needs no schema change, index rebuild, or job runner restart. Building the map compares every pair of pages; `$wgVectorSearchMapMaxPages` (default 500) caps its cost.
+
 ### Changed — SemanticSchemas pinned to v0.3.0
 
 `extensions-git/sources.txt` now pins [SemanticSchemas v0.3.0](https://github.com/labki-org/SemanticSchemas/releases/tag/v0.3.0) instead of the moving `feature/dispatcher-bakes-display-schema` branch, so each image build gets the same code. 0.3.0 generates an editable `Template:<Category>/display` per category and removes display features that were unused (render templates, field-level subobject display templates, the runtime `Category/*` display templates).
@@ -15,7 +19,7 @@ After upgrading a wiki, run `maintenance/run.php update --quick`, then regenerat
 
 ### Added — VectorSearch bundled (opt-in)
 
-The image now ships [VectorSearch](https://github.com/labki-org/VectorSearch) v0.1.2 in `extensions/VectorSearch`. It is not loaded by default, so existing wikis are unchanged. Sites on MariaDB 11.8.10 or later can load and enable it from `LocalSettings.user.php`; see `docs/vectorsearch.md`.
+The image now ships [VectorSearch](https://github.com/labki-org/VectorSearch) in `extensions/VectorSearch`. It is not loaded by default, so existing wikis are unchanged. Sites on MariaDB 11.8.10 or later can load and enable it from `LocalSettings.user.php`; see `docs/vectorsearch.md`.
 
 ### Changed (breaking) — forum extracted into its own extension
 
