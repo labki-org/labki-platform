@@ -7,14 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed — VectorSearch 0.4.1
+### Changed — VectorSearch 0.5.0
 
-The bundled VectorSearch moves from 0.1.2 to [0.4.1](https://github.com/labki-org/VectorSearch/releases/tag/v0.4.1).
+The bundled VectorSearch moves from 0.1.2 to [0.5.0](https://github.com/labki-org/VectorSearch/releases/tag/v0.5.0).
 
 - [0.2.0](https://github.com/labki-org/VectorSearch/releases/tag/v0.2.0) adds `Special:VectorSearch/Map`, a semantic map of the whole wiki. Building the map compares every pair of pages; `$wgVectorSearchMapMaxPages` (default 500) caps its cost.
 - 0.3.0 indexes table rows and `{{Name/subobject}}` entries as their own chunks when `$wgVectorSearchIndexStructuredValues` is enabled.
 - [0.4.0](https://github.com/labki-org/VectorSearch/releases/tag/v0.4.0) lets search and the map work without a logged-in account for any group holding the `vectorsearch` right, so a public wiki can open them to anonymous visitors with rate limits. The map now follows the skin's controls and colours.
 - [0.4.1](https://github.com/labki-org/VectorSearch/releases/tag/v0.4.1) keeps the map cached for a day instead of about a minute when it takes more than seven seconds to build, and builds it about 2.5× faster.
+- [0.5.0](https://github.com/labki-org/VectorSearch/releases/tag/v0.5.0) adds a 3D view of the map (`?view=3d`), turned by dragging. The map API now returns a third starting coordinate, so cached maps are rebuilt once after upgrading.
 
 Upgrading needs no schema change. Wikis with structured indexing enabled must rebuild the index with `php maintenance/run.php "$PWD/extensions/VectorSearch/maintenance/ReconcileIndex.php" --all --queue` and run the job queue. Until then, search and the map show only re-embedded pages. Wikis using the default policy need no rebuild.
 
