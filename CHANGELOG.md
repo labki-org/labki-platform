@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4]
+
+- Bundles VectorSearch 0.6.0. Structured indexing can now group schema descriptions, fields and parents on category pages. After upgrading a site with structured indexing enabled, reconcile the index and run the job queue.
+
+## [0.5.3]
+
 ### Changed — VectorSearch 0.5.0
 
 The bundled VectorSearch moves from 0.1.2 to [0.5.0](https://github.com/labki-org/VectorSearch/releases/tag/v0.5.0).

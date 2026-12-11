@@ -15,3 +15,5 @@ $wgVectorSearchEmbeddingApiKey = getenv( 'VECTORSEARCH_EMBEDDING_API_KEY' );
 ```
 
 Run the MediaWiki updater after enabling it. Indexing and the extension's automatic index repair both run in the standard `wiki-jobrunner` service. See the extension README for backfill and repair, rights, rate limits, structured-value indexing, and the search API.
+
+Sites using SemanticSchemas can include `NS_CATEGORY` in the namespace list and enable structured values to search category definitions by their descriptions, fields and parents. Search with `namespace=14` to restrict results to categories. Reconcile the index and drain jobs after enabling a namespace or upgrading the structured extractor.
