@@ -6,7 +6,7 @@ MWAssistant https://github.com/labki-org/MWAssistant.git main extension
 SemanticSchemas https://github.com/labki-org/SemanticSchemas.git v0.3.0 extension
 LabkiPageFormsInputs https://github.com/labki-org/LabkiPageFormsInputs.git main extension
 DiscussionForum https://github.com/labki-org/DiscussionForum.git main extension
-VectorSearch https://github.com/labki-org/VectorSearch.git v0.5.0 extension
+VectorSearch https://github.com/labki-org/VectorSearch.git v0.6.0 extension
 NSFileRepo https://github.com/wikimedia/mediawiki-extensions-NSFileRepo.git REL1_46 extension
 Citizen https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git v3.24.0 skin
 Tweeki https://github.com/thaider/Tweeki.git master skin
