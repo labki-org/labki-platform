@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.5]
+
+- Bundles VectorSearch 0.7.0. The semantic map is built and stored by the job queue, so it works on wikis of any size and opens without waiting for a build; on sites with Semantic MediaWiki it lists a selected page's typed relations. No schema change or rebuild; the `wiki-jobrunner` service runs the new map jobs after it restarts with the new image.
+
 ## [0.5.4]
 
 - Bundles VectorSearch 0.6.0. Structured indexing can now group schema descriptions, fields and parents on category pages. After upgrading a site with structured indexing enabled, reconcile the index and run the job queue.
