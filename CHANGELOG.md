@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — SemanticSchemas 0.4.0
+
+The bundled SemanticSchemas moves from 0.3.0 to [0.4.0](https://github.com/labki-org/SemanticSchemas/releases/tag/v0.4.0).
+
+- `action=semanticschemas-validate` returns the schema validation report as JSON without writing anything. It needs `semanticschemas-view`, which the `basic` grant now includes.
+- `action=semanticschemas-generate` regenerates templates and forms through the API (POST, CSRF token, the `semanticschemas-generate` and `edit` rights). A new grant, `semanticschemas-generate`, lets bot passwords and OAuth consumers use it together with an edit grant.
+- `maintenance/regenerateArtifacts.php` runs the same code as the special page and the API. It records the schema state only after a fully successful run, and exits non-zero when any category, form or the state save fails.
+
+After upgrading a wiki, run `maintenance/run.php update --quick`, then regenerate all SemanticSchemas templates (`php extensions/SemanticSchemas/maintenance/regenerateArtifacts.php`) and run the job queue. Bot passwords that should regenerate need the `semanticschemas-generate` grant added in Special:BotPasswords.
+
 ## [0.5.5]
 
 - Bundles VectorSearch 0.7.0. The semantic map is built and stored by the job queue, so it works on wikis of any size and opens without waiting for a build; on sites with Semantic MediaWiki it lists a selected page's typed relations. No schema change or rebuild; the `wiki-jobrunner` service runs the new map jobs after it restarts with the new image.
